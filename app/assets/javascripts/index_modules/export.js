@@ -104,7 +104,6 @@ export default function (map) {
       .addEventListener("turbo:before-fetch-request", function (event) {
         event.detail.fetchOptions.headers.Accept = "application/xml";
       });
-
     $("#export_overpass").on("click", async function (event) {
       event.preventDefault();
       const downloadUrl = $(this).attr("href");
@@ -115,6 +114,9 @@ export default function (map) {
     });
 
     update();
+
+    addOpenHistoricalMapTimeSlider(map);
+
     return map.getState();
   };
 
